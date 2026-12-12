@@ -54,7 +54,7 @@
         "country-flag-icons": "^1.6.12",
         "embla-carousel-autoplay": "^8.6.0",
         "embla-carousel-react": "^8.6.0",
-        "firebase": "^12.8.0",
+        "firebase": "^13.5.0",
         "html-to-image": "^1.11.13",
         "laravel-echo": "^2.3.0",
         "lexical": "^0.39.0",
