@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<!-- Author: Renatus Bernardo, Wolinet AI -->
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Wolicode — Autonomous AI Web &amp; App Builder by Wolinet</title>
+        <meta name="application-name" content="Wolicode">
+        <meta name="description" content="Wolicode is an open-source Go platform for autonomously designing, coding, verifying, and deploying full-stack web applications — powered natively by Wolinet AI.">
+        <meta name="author" content="Wolinet AI">
+        <meta name="theme-color" content="#1459F5">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="Wolicode">
+        <meta property="og:title" content="Wolicode — Autonomous AI Web &amp; App Builder by Wolinet">
+        <meta property="og:description" content="Autonomously design, code, verify, and deploy full-stack web applications powered natively by Wolinet AI.">
+        <meta property="og:image" content="/og-image.png">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="Wolicode — Autonomous AI Web &amp; App Builder by Wolinet">
+        <meta name="twitter:description" content="Autonomously design, code, verify, and deploy full-stack web applications powered natively by Wolinet AI.">
+        <meta name="twitter:image" content="/og-image.png">
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+        <link rel="icon" href="/favicon.ico" sizes="any">
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+        <link rel="manifest" href="/site.webmanifest">
+        <link rel="preconnect" href="https://fonts.bunny.net">
+        <link rel="stylesheet" href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600|instrument-serif:400,400i">
+        {{viteReactRefresh}}
+        {{vite "resources/js/app.tsx" (print "resources/js/pages/" .Component ".tsx")}}
+        {{.Head}}
+    </head>
+    <body class="antialiased">
+        {{.Body}}
+    </body>
+</html>

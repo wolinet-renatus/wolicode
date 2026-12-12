@@ -1,0 +1,110 @@
+# Author: Renatus Bernardo, Wolinet AI
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: coder-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-coder}
+      POSTGRES_USER: ${POSTGRES_USER:-coder}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-coder_secret}
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - coder_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-coder} -d ${POSTGRES_DB:-coder}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  coder-reverb:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    image: wolicode-web:latest
+    container_name: coder-reverb
+    restart: unless-stopped
+    command: ["reverb:start", "--host=0.0.0.0", "--port=8002"]
+    environment:
+      APP_NAME: ${APP_NAME:-Wolicode}
+      APP_ENV: ${APP_ENV:-production}
+      APP_KEY: ${APP_KEY}
+      APP_URL: ${APP_URL:-http://127.0.0.1:8003}
+      DATABASE_URL: postgres://${POSTGRES_USER:-coder}:${POSTGRES_PASSWORD:-coder_secret}@postgres:5432/${POSTGRES_DB:-coder}?sslmode=disable
+      BROADCAST_CONNECTION: reverb
+      REVERB_APP_ID: ${REVERB_APP_ID:-webby-local}
+      REVERB_APP_KEY: ${REVERB_APP_KEY:-webby-reverb-key}
+      REVERB_APP_SECRET: ${REVERB_APP_SECRET:-webby-reverb-secret}
+      REVERB_HOST: 0.0.0.0
+      REVERB_PORT: 8002
+      REVERB_SCHEME: http
+    ports:
+      - "${REVERB_PORT:-8002}:8002"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  coder-builder:
+    build:
+      context: ./builder
+      dockerfile: Dockerfile
+    image: wolicode-builder:latest
+    container_name: coder-builder
+    restart: unless-stopped
+    command: ["--host=0.0.0.0", "--port=8891", "--key=${BUILDER_KEY:-webby-local-dev-key}"]
+    environment:
+      CODER_WORKSPACES_DIR: /app/workspaces
+      WOLINEX_BASE_URL: ${WOLINEX_BASE_URL:-https://wolinex.wolinet.com}
+      WOLINEX_API_KEY: ${WOLINEX_API_KEY:-}
+    ports:
+      - "${BUILDER_PORT:-8891}:8891"
+    volumes:
+      - coder_workspaces:/app/workspaces
+
+  coder-web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    image: wolicode-web:latest
+    container_name: coder-web
+    restart: unless-stopped
+    command: ["serve", "--host=0.0.0.0", "--port=8003"]
+    environment:
+      APP_NAME: ${APP_NAME:-Wolicode}
+      APP_ENV: ${APP_ENV:-production}
+      APP_DEBUG: ${APP_DEBUG:-false}
+      APP_KEY: ${APP_KEY}
+      APP_URL: ${APP_URL:-http://127.0.0.1:8003}
+      DATABASE_URL: postgres://${POSTGRES_USER:-coder}:${POSTGRES_PASSWORD:-coder_secret}@postgres:5432/${POSTGRES_DB:-coder}?sslmode=disable
+      SESSION_DRIVER: database
+      CACHE_STORE: database
+      QUEUE_CONNECTION: database
+      BROADCAST_CONNECTION: reverb
+      REVERB_APP_ID: ${REVERB_APP_ID:-webby-local}
+      REVERB_APP_KEY: ${REVERB_APP_KEY:-webby-reverb-key}
+      REVERB_APP_SECRET: ${REVERB_APP_SECRET:-webby-reverb-secret}
+      REVERB_HOST: coder-reverb
+      REVERB_PORT: 8002
+      REVERB_SCHEME: http
+      CODER_WORKSPACES_DIR: /app/workspaces
+      WOLINET_BASE_URL: ${WOLINET_BASE_URL:-https://lango.wolinet.com/v1}
+      WOLINEX_BASE_URL: ${WOLINEX_BASE_URL:-https://wolinex.wolinet.com}
+      WOLINEX_API_KEY: ${WOLINEX_API_KEY:-}
+    ports:
+      - "${WEB_PORT:-8003}:8003"
+    volumes:
+      - coder_workspaces:/app/workspaces
+      - coder_storage:/app/storage/app/public
+    depends_on:
+      postgres:
+        condition: service_healthy
+      coder-reverb:
+        condition: service_started
+      coder-builder:
+        condition: service_started
+
+volumes:
+  coder_pgdata:
+  coder_workspaces:
+  coder_storage:

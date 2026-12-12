@@ -1,0 +1,28 @@
+{
+  "name": "Wolicode — Autonomous AI Web & App Builder by Wolinet",
+  "short_name": "Wolicode",
+  "description": "Open-source Go platform for autonomously designing, coding, verifying, and deploying full-stack web applications — powered natively by Wolinet AI.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07122B",
+  "theme_color": "#1459F5",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

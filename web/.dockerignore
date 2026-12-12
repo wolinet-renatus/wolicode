@@ -1,0 +1,9 @@
+node_modules
+dist
+storage/database.sqlite*
+storage/logs
+storage/app/public
+.env
+.env.*
+.DS_Store
+*.log

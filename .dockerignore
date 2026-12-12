@@ -1,0 +1,11 @@
+.git
+.gitignore
+.DS_Store
+*.log
+*.sqlite
+*.sqlite3
+web/node_modules
+web/dist
+builder/dist
+builder/storage
+docs

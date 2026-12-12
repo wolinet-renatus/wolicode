@@ -1,0 +1,5 @@
+dist
+storage
+prebuilt
+.DS_Store
+*.log

@@ -1,0 +1,16 @@
+[Unit]
+Description=Webby Laravel Go Server
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/opt/webby
+ExecStart=/opt/webby/webby-linux
+Restart=always
+RestartSec=3
+LimitNOFILE=65535
+EnvironmentFile=/opt/webby/.env
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,31 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Environment & Secrets (never commit)
+.env
+.env.local
+.env.production
+web/.env
+web/.env.*
+!web/.env.example
+!web/deploy/.env.production.example
+!.env.docker.example
+
+# Databases & Runtime Storage
+*.sqlite
+*.sqlite3
+*.db
+web/storage/database.sqlite*
+web/storage/logs/
+web/storage/app/public/
+builder/storage/
+
+# Build Outputs & Dependencies
+web/dist/
+web/node_modules/
+web/public/build/
+builder/dist/
+*.log
