@@ -1,0 +1,54 @@
+# Author: Renatus Bernardo, Wolinet AI
+area/core-architecture:
+  - changed-files:
+      - any-glob-to-any-file:
+          - web/bootstrap/**
+          - web/routes/**
+          - web/database/migrations/**
+          - web/models/**
+          - builder/internal/agent/**
+          - builder/internal/executor/**
+          - builder/internal/api/**
+
+area/wolinet-ai:
+  - changed-files:
+      - any-glob-to-any-file:
+          - web/services/lango/**
+          - web/services/wolinex/**
+          - web/handlers/wolinet/**
+          - builder/internal/agent/wolinet_tools.go
+
+area/web:
+  - changed-files:
+      - any-glob-to-any-file:
+          - web/**/*.go
+
+area/builder:
+  - changed-files:
+      - any-glob-to-any-file:
+          - builder/**
+
+area/frontend:
+  - changed-files:
+      - any-glob-to-any-file:
+          - web/resources/**
+          - web/public/**
+
+area/database:
+  - changed-files:
+      - any-glob-to-any-file:
+          - web/database/**
+
+area/docs:
+  - changed-files:
+      - any-glob-to-any-file:
+          - docs/**
+          - '*.md'
+
+area/ci:
+  - changed-files:
+      - any-glob-to-any-file:
+          - .github/**
+          - Makefile
+          - docker-compose.yml
+          - '**/Dockerfile'

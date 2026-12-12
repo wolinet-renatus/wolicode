@@ -1,0 +1,53 @@
+# Author: Renatus Bernardo, Wolinet AI
+version: 2
+updates:
+  - package-ecosystem: gomod
+    directory: /web
+    schedule:
+      interval: weekly
+    labels:
+      - dependencies
+      - area/web
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: gomod
+    directory: /builder
+    schedule:
+      interval: weekly
+    labels:
+      - dependencies
+      - area/builder
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: npm
+    directory: /web
+    schedule:
+      interval: weekly
+    labels:
+      - dependencies
+      - area/frontend
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: docker
+    directory: /web
+    schedule:
+      interval: weekly
+    labels:
+      - dependencies
+      - area/docker
+
+  - package-ecosystem: docker
+    directory: /builder
+    schedule:
+      interval: weekly
+    labels:
+      - dependencies
+      - area/docker
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    labels:
+      - dependencies
+      - area/ci

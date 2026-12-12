@@ -1,0 +1,37 @@
+# Author: Renatus Bernardo, Wolinet AI
+# Wolicode CODEOWNERS — Protects Core Architecture & Maintainer Review Gates
+# Any PR touching these paths requires explicit approval from @wolinet-renatus.
+
+# Default owner for the entire repository
+* @wolinet-renatus
+
+# Protected Core Architecture — Web Control Plane & Database
+/web/bootstrap/ @wolinet-renatus
+/web/routes/ @wolinet-renatus
+/web/database/migrations/ @wolinet-renatus
+/web/database/schema/ @wolinet-renatus
+/web/models/ @wolinet-renatus
+/web/services/lango/ @wolinet-renatus
+/web/services/wolinex/ @wolinet-renatus
+/web/handlers/auth/ @wolinet-renatus
+/web/handlers/admin/ @wolinet-renatus
+/web/handlers/builderproxy/ @wolinet-renatus
+
+# Protected Core Architecture — Go AI Builder Agent
+/builder/internal/agent/ @wolinet-renatus
+/builder/internal/executor/ @wolinet-renatus
+/builder/internal/api/ @wolinet-renatus
+/builder/internal/config/ @wolinet-renatus
+/builder/internal/client/ @wolinet-renatus
+
+# Build, Release, Security & Governance
+/.github/ @wolinet-renatus
+/scripts/ @wolinet-renatus
+/Dockerfile @wolinet-renatus
+/web/Dockerfile @wolinet-renatus
+/builder/Dockerfile @wolinet-renatus
+/docker-compose.yml @wolinet-renatus
+/Makefile @wolinet-renatus
+/builder/Makefile @wolinet-renatus
+/LICENSE @wolinet-renatus
+/SECURITY.md @wolinet-renatus

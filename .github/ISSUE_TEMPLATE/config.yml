@@ -1,0 +1,9 @@
+# Author: Renatus Bernardo, Wolinet AI
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability Disclosure
+    url: https://github.com/wolinet-renatus/wolicode/security/advisories/new
+    about: Privately report security vulnerabilities instead of opening a public issue.
+  - name: Wolicode Documentation
+    url: https://github.com/wolinet-renatus/wolicode#readme
+    about: Read the quick start, architecture, and API docs.

@@ -1,0 +1,28 @@
+# Author: Renatus Bernardo, Wolinet AI
+name: Feature Request / Architecture RFC
+description: Suggest a new feature or propose a core architecture improvement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: What problem does this solve for Wolicode users or self-hosters?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe your proposed design, API, or UI flow.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: core
+    attributes:
+      label: Architecture Scope
+      options:
+        - label: This proposal touches protected core architecture (requires maintainer sign-off before PR)

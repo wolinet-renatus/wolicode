@@ -1,0 +1,131 @@
+# Author: Renatus Bernardo, Wolinet AI
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  go-web:
+    name: Go Web CI
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: web/go.mod
+          cache-dependency-path: web/go.sum
+
+      - name: Go Vet
+        run: go vet ./...
+
+      - name: Go Test
+        run: go test -race -count=1 ./...
+
+      - name: Go Build
+        run: go build -o dist/wolicode-ci .
+
+  go-builder:
+    name: Go Builder CI
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: builder
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: builder/go.mod
+          cache-dependency-path: builder/go.sum
+
+      - name: Go Vet
+        run: go vet ./...
+
+      - name: Go Test
+        run: go test -race -count=1 ./...
+
+      - name: Go Build
+        run: CGO_ENABLED=0 go build -ldflags="-s -w" -o dist/wolicode-builder app.go
+
+  frontend:
+    name: Frontend Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Build Production Bundle
+        run: npm run build
+
+  architecture-guard:
+    name: Core Architecture Guard
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check Protected Core Paths
+        id: core
+        run: |
+          CHANGED=$(git diff --name-only origin/${{ github.base_ref }}...HEAD)
+          CORE_MATCHES=$(echo "$CHANGED" | grep -E '^(web/(bootstrap|routes|database/migrations|models|services/lango|services/wolinex|handlers/auth|handlers/builderproxy)/|builder/internal/(agent|executor|api|config)/|\.github/|LICENSE|docker-compose\.yml)' || true)
+          if [ -n "$CORE_MATCHES" ]; then
+            echo "touched=true" >> "$GITHUB_OUTPUT"
+            {
+              echo "files<<EOF"
+              echo "$CORE_MATCHES"
+              echo "EOF"
+            } >> "$GITHUB_OUTPUT"
+          else
+            echo "touched=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Comment on Core Architecture PR
+        if: steps.core.outputs.touched == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const files = `${{ steps.core.outputs.files }}`.trim().split('\n').map(f => `- \`${f}\``).join('\n');
+            const body = [
+              '### Core Architecture Review Required',
+              '',
+              'This pull request modifies protected Wolicode core architecture files:',
+              files,
+              '',
+              '- Mandatory **CODEOWNER** (`@wolinet-renatus`) approval is required before merging.',
+              '- Ensure backward compatibility with PostgreSQL migrations, Lango/Wolinex APIs, and `web <-> builder` contracts.',
+            ].join('\n');
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body,
+            });
