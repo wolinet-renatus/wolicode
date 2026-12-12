@@ -1,6 +1,6 @@
 # Author: Renatus Bernardo, Wolinet AI
 # Stage 1: Build React/Inertia frontend assets
-FROM node:22-alpine AS frontend
+FROM node:26-alpine AS frontend
 WORKDIR /src
 COPY package.json package-lock.json* ./
 RUN npm ci --legacy-peer-deps --no-audit --no-fund
