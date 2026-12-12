@@ -1,0 +1,88 @@
+# Author: Renatus Bernardo, Wolinet AI
+name: Automatic Issue Triage
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  triage:
+    name: Auto-Label, Assign & Acknowledge Issue
+    runs-on: ubuntu-latest
+    steps:
+      - name: Triage incoming issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const issue = context.payload.issue;
+            const text = `${issue.title}\n${issue.body || ''}`.toLowerCase();
+            const labels = new Set(['triage']);
+
+            if (/(security|vuln|xss|csrf|cve|leak|token|auth bypass|zipslip)/.test(text)) {
+              labels.add('security');
+            }
+            if (/(builder|agent|npm run build|workspace|8891|runner)/.test(text)) {
+              labels.add('area/builder');
+            }
+            if (/(postgres|database|migration|sql|5433|pgx)/.test(text)) {
+              labels.add('area/database');
+            }
+            if (/(lango|wolinex|wolinet|mcp|rag|model)/.test(text)) {
+              labels.add('area/wolinet-ai');
+            }
+            if (/(docker|compose|dockerfile|container|vps|deploy)/.test(text)) {
+              labels.add('area/docker');
+            }
+            if (/(react|inertia|tailwind|vite|ui|css|browser|frontend)/.test(text)) {
+              labels.add('area/frontend');
+            }
+            if (/(reverb|websocket|8002|8003|laravel go|handler|route)/.test(text)) {
+              labels.add('area/web');
+            }
+            if (/(bug|error|crash|fail|panic|500|broken)/.test(text)) {
+              labels.add('bug');
+            } else if (/(feature|rfc|proposal|enhancement|add support)/.test(text)) {
+              labels.add('enhancement');
+            }
+
+            await github.rest.issues.addLabels({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: issue.number,
+              labels: Array.from(labels),
+            });
+
+            await github.rest.issues.addAssignees({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: issue.number,
+              assignees: ['wolinet-renatus'],
+            });
+
+            const isSecurity = labels.has('security');
+            const reply = isSecurity
+              ? [
+                  `Thank you for reporting this, @${issue.user.login}.`,
+                  '',
+                  '> **Security Notice:** If this involves a live vulnerability or credential exposure, please report it privately via [GitHub Security Advisories](https://github.com/wolinet-renatus/wolicode/security/advisories/new) (see `SECURITY.md`).',
+                  '',
+                  'This issue has been tagged `security` and assigned to `@wolinet-renatus` for priority review.',
+                ].join('\n')
+              : [
+                  `Thank you for opening this issue, @${issue.user.login}!`,
+                  '',
+                  `- **Auto-applied labels:** ${Array.from(labels).map(l => `\`${l}\``).join(', ')}`,
+                  '- **Assigned maintainer:** `@wolinet-renatus`',
+                  '',
+                  'If you have not already included them, please share your **OS/Docker version**, **Go/Node version**, and **redacted logs** so we can reproduce and resolve this quickly.',
+                ].join('\n');
+
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: issue.number,
+              body: reply,
+            });
