@@ -19,7 +19,7 @@ COPY --from=frontend /src/public/build ./public/build
 RUN CGO_ENABLED=0 go build -ldflags="-s -w" -o /out/coder-web .
 
 # Stage 3: Minimal production runtime
-FROM alpine:3.21
+FROM alpine:3.25
 RUN apk add --no-cache ca-certificates tzdata curl
 WORKDIR /app
 COPY --from=backend /out/coder-web /app/coder-web
