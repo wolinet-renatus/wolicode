@@ -28,7 +28,7 @@ jobs:
 
       - name: Build Frontend Assets
         working-directory: web
-        run: npm ci && npm run build
+        run: npm ci --legacy-peer-deps && npm run build
 
       - name: Build Wolicode Web (Linux AMD64)
         working-directory: web
