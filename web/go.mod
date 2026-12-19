@@ -4,7 +4,10 @@ go 1.27
 
 ignore ./node_modules
 
-require go.laravel.com v0.3.0
+require (
+	github.com/google/uuid v1.6.0
+	go.laravel.com v0.4.0
+)
 
 require (
 	filippo.io/edwards25519 v1.2.0 // indirect
@@ -17,7 +20,6 @@ require (
 	github.com/go-logr/stdr v1.2.2 // indirect
 	github.com/go-sql-driver/mysql v1.10.1 // indirect
 	github.com/google/go-cmp v0.7.0 // indirect
-	github.com/google/uuid v1.6.0 // indirect
 	github.com/grpc-ecosystem/grpc-gateway/v2 v2.30.0 // indirect
 	github.com/jackc/pgpassfile v1.0.0 // indirect
 	github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761 // indirect
