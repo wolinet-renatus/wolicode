@@ -10,7 +10,7 @@ COPY . .
 RUN CGO_ENABLED=0 go build -ldflags="-s -w" -o /out/coder-builder .
 
 # Stage 2: Node 22 runtime (required for npm install / npm run build in project workspaces)
-FROM node:22-alpine
+FROM node:25-alpine
 RUN apk add --no-cache ca-certificates tzdata git curl
 WORKDIR /app
 COPY --from=builder /out/coder-builder /app/coder-builder
