@@ -8,7 +8,7 @@ COPY . .
 RUN npm run build
 
 # Stage 2: Build Laravel Go binary
-FROM golang:1.25-alpine AS backend
+FROM golang:1.27-alpine AS backend
 ENV GOTOOLCHAIN=auto
 WORKDIR /src
 RUN apk add --no-cache git ca-certificates
