@@ -1,6 +1,6 @@
 # Author: Renatus Bernardo, Wolinet AI
 # Stage 1: Build Go AI Builder Agent
-FROM golang:1.25-alpine AS builder
+FROM golang:1.27-alpine AS builder
 ENV GOTOOLCHAIN=auto
 WORKDIR /src
 RUN apk add --no-cache git ca-certificates
